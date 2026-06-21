@@ -4,8 +4,13 @@ from pathlib import Path
 _CONFIG_PATH = Path(__file__).parent / "api_keys.json"
 
 def get_config() -> dict:
-    with open(_CONFIG_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(_CONFIG_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        raise RuntimeError(f"Config file not found: {_CONFIG_PATH}")
+    except json.JSONDecodeError as e:
+        raise RuntimeError(f"Config file contains invalid JSON: {e}")
 
 def get_os() -> str:
     """Returns: 'windows' | 'mac' | 'linux'"""

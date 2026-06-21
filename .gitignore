@@ -1,7 +1,55 @@
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
-*.pyc
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
 venv/
 env/
-.DS_Store
-Thumbs.db
+.venv/
+.env/
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+.env
+.env.*
 config/api_keys.json
+
+# ── MYXER runtime data (mounted as Docker volumes; not committed) ─────────────
+memory/long_term.json
+*.log
+
+# ── OS junk ───────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── IDEs & editors ────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.orig
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+# Docker config files (Dockerfile, docker-compose.yml, etc.) ARE tracked.
+# Exclude only ephemeral runtime artifacts:
+docker-data/
+.docker/
+
+# ── Temporary / test artifacts ────────────────────────────────────────────────
+*.tmp
+*.bak
+*.cache
+.pytest_cache/
+htmlcov/
+.coverage
