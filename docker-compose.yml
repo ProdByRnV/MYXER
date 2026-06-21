@@ -1,0 +1,53 @@
+services:
+  myxer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: myxer:latest
+    container_name: myxer_app
+
+    # ── Display ─────────────────────────────────────────────────────────────
+    # Mount the host X11 socket so the Qt window appears on your desktop.
+    # If you're on Wayland, set QT_QPA_PLATFORM=wayland instead.
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_QPA_PLATFORM=xcb
+      - QT_LOGGING_RULES=qt.qpa.fonts.warning=false
+      # PulseAudio over TCP (set PULSE_SERVER on the host to enable)
+      - PULSE_SERVER=${PULSE_SERVER:-}
+      # Gemini + OpenRouter keys can optionally be passed as env vars;
+      # the UI setup wizard writes them to config/api_keys.json on first run.
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+
+    volumes:
+      # X11 socket for display forwarding
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # PulseAudio socket for host-side audio
+      - /run/user/1000/pulse:/run/user/1000/pulse:ro
+      # Persistent config (api_keys.json lives here — created on first run)
+      - myxer_config:/app/config
+      # Persistent long-term memory (long_term.json)
+      - myxer_memory:/app/memory
+      # Optional: mount a local uploads folder for file processing
+      # - ./uploads:/uploads:ro
+
+    devices:
+      # Webcam (remove if not needed or adjust index)
+      - /dev/video0:/dev/video0
+
+    # Allow X11 MIT-SHM extension (needed by Qt for shared memory rendering)
+    ipc: host
+
+    # Keep container alive; restart if it crashes
+    restart: unless-stopped
+
+    # Resource limits (adjust to your hardware)
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+volumes:
+  myxer_config:
+  myxer_memory:

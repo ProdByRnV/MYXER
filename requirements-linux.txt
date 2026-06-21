@@ -1,0 +1,40 @@
+# MYXER – Linux-compatible requirements
+# Windows-only packages omitted: comtypes, pycaw, win10toast, pywinauto, pygetwindow
+
+# ── Core AI ──────────────────────────────────────────────────────────────────
+google-genai
+google-generativeai
+
+# ── UI ───────────────────────────────────────────────────────────────────────
+PyQt6
+
+# ── Audio ────────────────────────────────────────────────────────────────────
+sounddevice
+pyaudio
+
+# ── Computer vision / screen capture ─────────────────────────────────────────
+opencv-python
+mss
+numpy
+
+# ── Image processing ─────────────────────────────────────────────────────────
+Pillow
+
+# ── Web / search ─────────────────────────────────────────────────────────────
+requests
+beautifulsoup4
+duckduckgo-search
+ddgs
+
+# ── Browser automation ────────────────────────────────────────────────────────
+playwright
+
+# ── Desktop automation ───────────────────────────────────────────────────────
+pyautogui
+pyperclip
+python-xlib
+
+# ── System utilities ─────────────────────────────────────────────────────────
+psutil
+send2trash
+youtube-transcript-api

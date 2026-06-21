@@ -17,8 +17,11 @@ from pathlib import Path
 try:
     import PIL.Image
     _PIL_OK = True
+    # Pillow ≥ 10 removed the module-level alias; use Resampling enum when available
+    _PIL_BILINEAR = getattr(PIL.Image, "Resampling", PIL.Image).BILINEAR
 except ImportError:
     _PIL_OK = False
+    _PIL_BILINEAR = None
 
 from google import genai
 from google.genai import types
@@ -110,7 +113,7 @@ def _to_jpeg(img_bytes: bytes) -> bytes:
     if not _PIL_OK:
         return img_bytes
     img = PIL.Image.open(io.BytesIO(img_bytes)).convert("RGB")
-    img.thumbnail([IMG_MAX_W, IMG_MAX_H], PIL.Image.BILINEAR)
+    img.thumbnail([IMG_MAX_W, IMG_MAX_H], _PIL_BILINEAR)
     buf = io.BytesIO()
     img.save(buf, format="JPEG", quality=JPEG_Q, optimize=False)
     return buf.getvalue()
@@ -137,7 +140,7 @@ def _capture_camera() -> bytes:
     if _PIL_OK:
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         img = PIL.Image.fromarray(rgb)
-        img.thumbnail([IMG_MAX_W, IMG_MAX_H], PIL.Image.BILINEAR)
+        img.thumbnail([IMG_MAX_W, IMG_MAX_H], _PIL_BILINEAR)
         buf = io.BytesIO()
         img.save(buf, format="JPEG", quality=JPEG_Q, optimize=False)
         return buf.getvalue()
